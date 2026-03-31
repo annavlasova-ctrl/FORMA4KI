@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 320px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 5px rgba(79,172,254,0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4facfe;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3a8ee6;
+        }
+
+        .success {
+            text-align: center;
+            color: green;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Залиште свої дані</h2>
+
+    <form id="form">
+        <label>Ім'я:</label>
+        <input type="text" name="name" required>
+
+        <label>Номер телефону:</label>
+        <input type="tel" name="phone"
+               pattern="[0-9+\-\s()]{10,}"
+               placeholder="+380XXXXXXXXX"
+               required>
+
+        <button type="submit">Відправити</button>
+    </form>
+
+    <div class="success" id="msg"></div>
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const form = this;
+    const msg = document.getElementById("msg");
+
+    fetch("https://script.google.com/macros/s/AKfycbyZ1yKAQnQVoP89colMv98b5bftzs62zg0Bhuj7QrxzS8db_v2zP5xMOOBvTTKN3Gg/exec", {
+        method: "POST",
+        body: new FormData(form)
+    })
+    .then(() => {
+        msg.textContent = "Дані успішно відправлено!";
+        form.reset();
+    })
+    .catch(() => {
+        msg.textContent = "Сталася помилка!";
+        msg.style.color = "red";
+    });
+});
+</script>
+
+</body>
+</html>
